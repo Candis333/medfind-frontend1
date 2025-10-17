@@ -1,0 +1,6 @@
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+#results .list-group-item { cursor: pointer; }
+.badge-available { background-color: #198754; }
+.badge-out { background-color: #dc3545; }
+.badge-unknown { background-color: #6c757d; }
+#mapPreview img { width:100%; height:300px; object-fit:cover; border-radius:6px; }

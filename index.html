@@ -42,3 +42,101 @@
   <script src="script.js"></script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+// Initialize map
+const map = L.map('map').setView([12.9716, 77.5946], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// Function to show results
+function showResults(data) {
+  const resultsDiv = document.getElementById('results');
+  resultsDiv.innerHTML = ''; // clear old results
+
+  data.forEach(item => {
+    // Create result card
+    const card = document.createElement('div');
+    card.className = 'border p-3 rounded shadow mb-2 bg-white';
+    card.innerHTML = `
+      <h3 class="font-bold text-lg">${item.name}</h3>
+      <p>Distance: ${item.distance} km</p>
+      <p>Price: ₹${item.price}</p>
+      <p>Stock: ${item.stock > 0 ? 'Available ✅' : 'Out of stock ❌'}</p>
+      <small>Reported by ${item.reporter}</small>
+    `;
+    resultsDiv.appendChild(card);
+
+    // Add marker on map
+    const marker = L.marker([item.lat, item.lng]).addTo(map);
+    marker.bindPopup(`<b>${item.name}</b><br>₹${item.price}<br>${item.stock > 0 ? 'Available ✅' : 'Out of stock ❌'}`);
+  });
+}
+
+// Fetch mock data on button click
+document.getElementById('searchBtn').addEventListener('click', () => {
+  fetch('./data/mock_search.json')
+    .then(res => res.json())
+    .then(data => showResults(data))
+    .catch(err => console.error('Error loading data:', err));
+});
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedFind — Find essential medicines nearby 💊</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-blue-600 text-white p-4 text-center font-bold text-xl shadow">
+    MedFind — Find essential medicines nearby 💊
+  </header>
+
+  <!-- Search Section -->
+  <section class="p-6 flex flex-col sm:flex-row justify-center items-center gap-3">
+    <input
+      id="medicineInput"
+      type="text"
+      placeholder="Search medicine (e.g., insulin)"
+      class="border border-gray-300 p-2 w-80 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+    <button
+      id="searchBtn"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded transition"
+    >
+      Search
+    </button>
+  </section>
+
+  <!-- Main Content -->
+  <main class="grid md:grid-cols-2 gap-4 p-4 flex-1">
+    <!-- Map Area -->
+    <div id="map" class="h-96 w-full rounded shadow bg-white flex items-center justify-center text-gray-400">
+      🗺️ Map area (coming soon)
+    </div>
+
+    <!-- Results Area -->
+    <div id="results" class="overflow-y-auto max-h-96 bg-white p-4 rounded shadow text-gray-600">
+      💊 Search results will appear here
+    </div>
+  </main>
+
+  <!-- Footer (optional) -->
+  <footer class="text-center text-sm text-gray-500 py-4">
+    © 2025 MedFind Project. All rights reserved.
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+  <!-- Axios for fetching data -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
